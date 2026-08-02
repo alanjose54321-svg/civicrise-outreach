@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicRise Outreach | Connecting People With Causes That Matter</title>
+  <meta name="description" content="CivicRise Outreach supports nonprofit campaigns through professional, face-to-face community engagement in Mississauga and the GTA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0d1f3c;
+      --teal:    #0a8a72;
+      --teal-lt: #0fb894;
+      --sky:     #e8f6f3;
+      --white:   #ffffff;
+      --gray-50: #f8f9fb;
+      --gray-100:#eef0f4;
+      --gray-400:#9ba3b2;
+      --gray-600:#5a6375;
+      --gray-800:#2c3244;
+      --radius:  10px;
+      --shadow:  0 4px 24px rgba(13,31,60,.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -.3px;
+    }
+    .logo span { color: var(--teal); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--teal-lt) !important; color: var(--white) !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      padding: 148px 24px 100px;
+      background: linear-gradient(135deg, var(--navy) 0%, #173464 60%, #0d2e50 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(10,138,114,.35) 0%, transparent 70%);
+    }
+    .hero-inner { position: relative; max-width: 820px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10,138,114,.25);
+      border: 1px solid rgba(15,184,148,.35);
+      color: var(--teal-lt);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before { content: '●'; font-size: .5rem; }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -.5px;
+      margin-bottom: 24px;
+    }
+    h1 span { color: var(--teal-lt); }
+    .hero-intro {
+      font-size: clamp(.95rem, 1.8vw, 1.15rem);
+      color: rgba(255,255,255,.78);
+      max-width: 680px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+      padding: 15px 32px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--teal-lt); transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.4);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 96px 24px; }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+    .section-label {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -.3px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 580px;
+      margin-top: 12px;
+      line-height: 1.75;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--gray-50); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-top: 56px;
+    }
+    .about-text p {
+      color: var(--gray-600);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--navy); }
+    .about-cards { display: flex; flex-direction: column; gap: 16px; }
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+    .about-card h4 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .about-card p { font-size: .875rem; color: var(--gray-600); margin: 0; line-height: 1.6; }
+
+    /* ─── WHAT WE DO ─── */
+    #what-we-do { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 14px;
+      padding: 36px 28px;
+      transition: box-shadow .25s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+    .service-card:hover { box-shadow: 0 12px 40px rgba(13,31,60,.12); transform: translateY(-4px); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--sky);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    .service-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: .875rem; color: var(--gray-600); line-height: 1.7; }
+
+    /* ─── CAREER ─── */
+    #career { background: var(--navy); }
+    #career .section-label { color: var(--teal-lt); }
+    #career h2 { color: var(--white); }
+    #career .section-sub { color: rgba(255,255,255,.65); }
+
+    .career-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      margin-top: 56px;
+      align-items: start;
+    }
+    .career-left h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .career-left p {
+      color: rgba(255,255,255,.65);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-size: .95rem;
+    }
+
+    /* Role details pill row */
+    .role-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0;
+    }
+    .role-pill {
+      background: rgba(10,138,114,.2);
+      border: 1px solid rgba(15,184,148,.3);
+      color: var(--teal-lt);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      letter-spacing: .2px;
+    }
+
+    .perks-list { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 12px; }
+    .perks-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: rgba(255,255,255,.75);
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    .perk-dot {
+      width: 22px;
+      height: 22px;
+      background: rgba(10,138,114,.3);
+      border: 1px solid var(--teal);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal-lt);
+      font-size: .65rem;
+      margin-top: 1px;
+    }
+
+    /* Right side - info cards */
+    .career-right { display: flex; flex-direction: column; gap: 20px; }
+    .info-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .info-card-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--teal-lt);
+      margin-bottom: 10px;
+    }
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .info-card p {
+      font-size: .875rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.7;
+      margin: 0;
+    }
+    .info-card ul {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-card ul li {
+      font-size: .875rem;
+      color: rgba(255,255,255,.6);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+    .info-card ul li::before {
+      content: '→';
+      color: var(--teal-lt);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .earnings-highlight {
+      background: rgba(10,138,114,.18);
+      border: 1px solid rgba(15,184,148,.3);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .earnings-amt {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
+      display: block;
+    }
+    .earnings-note {
+      font-size: .78rem;
+      color: rgba(255,255,255,.45);
+      margin-top: 2px;
+    }
+    .career-cta-wrap { margin-top: 32px; }
+    .career-cta-wrap a {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .career-cta-wrap a:hover { background: var(--teal-lt); transform: translateY(-2px); }
+
+    /* ─── APPLY ─── */
+    #apply { background: var(--sky); }
+    .apply-grid {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 56px;
+    }
+    .apply-left h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .apply-left p {
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .apply-checklist { list-style: none; margin-top: 8px; }
+    .apply-checklist li {
+      font-size: .875rem;
+      color: var(--gray-600);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+    .apply-checklist li::before {
+      content: '✓';
+      color: var(--teal);
+      font-weight: 700;
+      font-size: .85rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .form-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-100);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: .2px;
+    }
+    .form-group .field-hint {
+      font-size: .75rem;
+      color: var(--gray-400);
+      font-weight: 400;
+      margin-left: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-100);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: .9rem;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      appearance: none;
+    }
+    .form-group input[type="file"] {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: .85rem;
+      color: var(--gray-600);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(10,138,114,.12);
+      background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-group select { cursor: pointer; }
+
+    /* Radio/checkbox groups */
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .radio-group label, .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .875rem;
+      font-weight: 400;
+      color: var(--gray-600);
+      cursor: pointer;
+      letter-spacing: 0;
+      margin-bottom: 0;
+    }
+    .radio-group input[type="radio"],
+    .checkbox-group input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--teal);
+      color: var(--white);
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      margin-top: 4px;
+    }
+    .form-submit:hover { background: var(--teal-lt); transform: translateY(-1px); }
+    .form-note {
+      text-align: center;
+      font-size: .78rem;
+      color: var(--gray-400);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+    .form-note a { color: var(--teal); text-decoration: none; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 56px;
+      max-width: 720px;
+    }
+    .contact-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 14px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .contact-icon {
+      width: 54px;
+      height: 54px;
+      background: var(--sky);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 18px;
+    }
+    .contact-card h4 {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+    .contact-card p, .contact-card a {
+      font-size: .95rem;
+      color: var(--gray-600);
+      text-decoration: none;
+      line-height: 1.65;
+    }
+    .contact-card a:hover { color: var(--teal); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.5);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .footer-inner { max-width: 1120px; margin: 0 auto; }
+    .footer-logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.3px;
+      margin-bottom: 10px;
+    }
+    .footer-logo span { color: var(--teal-lt); }
+    .footer-tagline {
+      font-size: .875rem;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,.4);
+    }
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: .82rem;
+      color: rgba(255,255,255,.4);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--teal-lt); }
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,.08);
+      margin: 24px 0;
+    }
+    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.3); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid,
+      .career-layout,
+      .apply-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="logo">Civic<span>Rise</span> Outreach</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#what-we-do">What We Do</a></li>
+        <li><a href="#career">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#apply" class="nav-cta">Apply Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Mississauga, Ontario &nbsp;·&nbsp; Community Engagement</div>
+      <h1>Connecting People With <span>Causes That Matter</span></h1>
+      <p class="hero-intro">CivicRise Outreach supports nonprofit campaigns through professional, face-to-face community engagement. We help important causes connect with the public while giving motivated individuals opportunities to develop communication, fundraising, and leadership experience.</p>
+      <div class="hero-btns">
+        <a href="#apply" class="btn-primary">Apply for a Role</a>
+        <a href="#what-we-do" class="btn-outline">Learn What We Do</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label">Who We Are</p>
+      <h2>Outreach Built on<br/>People, Not Platforms</h2>
+      <p class="section-sub">We believe the most powerful way to move people is to meet them where they are - in person, one conversation at a time.</p>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>CivicRise Outreach is a <strong>professional community engagement firm</strong> based in Mississauga. We partner with nonprofit organizations and cause-based campaigns to deliver meaningful, human connections - the kind that digital channels simply cannot replicate.</p>
+          <p>Our representatives engage members of the public directly in the field, carrying the message of each cause with confidence, clarity, and professionalism. Every conversation we have reflects the standards and values of the organizations we represent.</p>
+          <p>We're equally invested in the people who join our team. CivicRise Outreach is a place where <strong>motivated individuals grow into skilled communicators and community professionals</strong> - through hands-on experience, direct mentorship, and real responsibility from day one.</p>
+        </div>
+        <div class="about-cards">
+          <div class="about-card">
+            <h4>Our Mission</h4>
+            <p>To bridge the gap between important causes and the communities they serve - through skilled, professional, in-person engagement.</p>
+          </div>
+          <div class="about-card">
+            <h4>Our Approach</h4>
+            <p>Every representative we put in the field is trained, coached, and supported. We prioritize quality conversations over volume.</p>
+          </div>
+          <div class="about-card">
+            <h4>Our Values</h4>
+            <p>Integrity, professionalism, and a genuine growth mindset. We hold ourselves to a high standard because the causes we represent deserve nothing less.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="what-we-do">
+    <div class="section-inner">
+      <p class="section-label">What We Do</p>
+      <h2>Four Pillars of<br/>Professional Outreach</h2>
+      <p class="section-sub">From public engagement to leadership development, here is how we create impact - for our clients and for our team.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🤝</div>
+          <h3>Community Engagement</h3>
+          <p>We meet the public face to face - in neighbourhoods and communities across the GTA - to raise awareness and build genuine, lasting support for the causes we represent.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📣</div>
+          <h3>Campaign Support</h3>
+          <p>We partner with nonprofit organizations to extend their reach through dedicated field teams. Our representatives act as a direct, informed extension of each campaign.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎯</div>
+          <h3>Professional Representation</h3>
+          <p>Every public interaction is delivered with credibility and care. We uphold the brand standards of the organizations we work with, presenting their message clearly and respectfully.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚀</div>
+          <h3>Leadership Development</h3>
+          <p>We invest in the people on our team. Through mentorship, coaching, and increasing responsibility, we develop confident communicators who are ready to lead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER -->
+  <section id="career">
+    <div class="section-inner">
+      <p class="section-label">Career Opportunity</p>
+      <h2>A Role With Real<br/>Purpose and Real Growth</h2>
+      <p class="section-sub">We're looking for one thing: people who show up ready to work, engage, and grow. Everything else, we teach.</p>
+
+      <div class="career-layout">
+        <div class="career-left">
+          <h3>Charity Fundraiser / Community Outreach Representative</h3>
+
+          <div class="role-details">
+            <span class="role-pill">📍 Mississauga, ON</span>
+            <span class="role-pill">🕐 Full-Time</span>
+            <span class="role-pill">📅 Mon – Fri</span>
+            <span class="role-pill">⏰ 12:30 – 8:30 PM</span>
+            <span class="role-pill">💵 $700 – $1,000 / Week</span>
+          </div>
+
+          <p>As a Charity Fundraiser and Community Outreach Representative, you'll be the face of impactful nonprofit campaigns - engaging members of the public on behalf of organizations doing important work in your community and beyond.</p>
+          <p>This is a <strong>field-based, in-person role</strong>. Each shift, you'll be out in the community - walking residential areas, initiating conversations with members of the public, and conducting door-to-door outreach on behalf of the campaigns we support. If you are comfortable being on your feet, engaging strangers, and working outdoors in varying weather, this role is built for you.</p>
+          <p>You'll receive comprehensive onboarding, direct coaching from experienced team members, and a clear advancement path based on your results and attitude - not seniority.</p>
+
+          <ul class="perks-list">
+            <li><span class="perk-dot">✓</span>Thorough training and field coaching from day one</li>
+            <li><span class="perk-dot">✓</span>Weekly earnings of $700–$1,000 with performance upside</li>
+            <li><span class="perk-dot">✓</span>Clear, merit-based path to advancement</li>
+            <li><span class="perk-dot">✓</span>Real communication and leadership skills that transfer anywhere</li>
+            <li><span class="perk-dot">✓</span>Collaborative, supportive team environment</li>
+            <li><span class="perk-dot">✓</span>Work on campaigns that genuinely make a difference</li>
+          </ul>
+
+          <div class="career-cta-wrap">
+            <a href="#apply">Apply Now →</a>
+          </div>
+        </div>
+
+        <div class="career-right">
+          <div class="info-card">
+            <div class="info-card-label">Schedule &amp; Compensation</div>
+            <h4>Full-Time, In-Person · Mississauga</h4>
+            <p>This is a structured, full-time schedule designed for consistency and focus.</p>
+            <ul>
+              <li>Monday to Friday, 12:30 PM – 8:30 PM</li>
+              <li>Field-based - residential and community locations</li>
+              <li>Reliable weekly earnings from day one</li>
+            </ul>
+            <div class="earnings-highlight">
+              <span class="earnings-amt">$700 – $1,000 / Week</span>
+              <div class="earnings-note">Weekly earnings · Performance-based</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-label">What the Role Involves</div>
+            <h4>Honest Look at Day-to-Day Field Work</h4>
+            <p>We want you to know exactly what to expect before you apply.</p>
+            <ul>
+              <li>Outdoor work - you'll be on your feet for most of your shift</li>
+              <li>Walking residential streets and neighbourhoods</li>
+              <li>Initiating conversations with members of the public</li>
+              <li>Door-to-door engagement on behalf of nonprofit campaigns</li>
+              <li>Representing causes professionally and accurately at all times</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-label">Who We're Looking For</div>
+            <h4>Drive Matters More Than Experience</h4>
+            <p>No prior fundraising experience required. We hire on attitude and coachability.</p>
+            <ul>
+              <li>Comfortable speaking with new people</li>
+              <li>Self-motivated and reliable</li>
+              <li>Able to commute to Mississauga</li>
+              <li>Legally authorized to work in Canada</li>
+              <li>Available Monday through Friday, afternoons and evenings</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section id="apply">
+    <div class="section-inner">
+      <p class="section-label">Apply Now</p>
+      <h2>Ready to Make Your Move?</h2>
+      <p class="section-sub">Fill out the form below and your application will be sent directly to our team. We review every submission personally.</p>
+      <div class="apply-grid">
+        <div class="apply-left">
+          <h3>What Happens Next</h3>
+          <p>Once we receive your application, a member of the CivicRise team will review your details and reach out if your profile is a strong match. We keep the process straightforward - no lengthy stages, no runaround.</p>
+          <p>We're looking for the right fit, not just a filled position. Take a couple of minutes to complete the form fully - it helps us get to know you.</p>
+          <ul class="apply-checklist">
+            <li>Complete the form below in full</li>
+            <li>Your application goes directly to civicriseoutreach@gmail.com</li>
+            <li>Our team reviews every submission personally</li>
+            <li>Shortlisted candidates will be contacted to arrange a conversation</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form action="mailto:civicriseoutreach@gmail.com" method="post" enctype="multipart/form-data">
+
+            <!-- Name -->
+            <div class="form-group">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" name="full_name" placeholder="Your full name" required />
+            </div>
+
+            <div class="form-row">
+              <!-- Email -->
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@email.com" required />
+              </div>
+              <!-- Phone -->
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="(647) 000-0000" required />
+              </div>
+            </div>
+
+            <!-- City -->
+            <div class="form-group">
+              <label for="city">City / Town of Residence</label>
+              <input type="text" id="city" name="city" placeholder="e.g. Mississauga, Brampton, Toronto" required />
+            </div>
+
+            <!-- Résumé -->
+            <div class="form-group">
+              <label for="resume">Résumé <span class="field-hint">PDF or Word (.pdf, .doc, .docx)</span></label>
+              <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" />
+            </div>
+
+            <!-- Start Date -->
+            <div class="form-group">
+              <label for="start-date">Earliest Available Start Date</label>
+              <input type="date" id="start-date" name="start_date" required />
+            </div>
+
+            <!-- Work Authorization -->
+            <div class="form-group">
+              <label>Are you legally authorized to work in Canada?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="work_auth" value="yes" required /> Yes, I am authorized to work in Canada</label>
+                <label><input type="radio" name="work_auth" value="no" /> No</label>
+              </div>
+            </div>
+
+            <!-- Schedule Availability -->
+            <div class="form-group">
+              <label>Are you available Monday – Friday, 12:30 – 8:30 PM?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="schedule" value="yes" required /> Yes, fully available</label>
+                <label><input type="radio" name="schedule" value="mostly" /> Mostly - I have occasional conflicts</label>
+                <label><input type="radio" name="schedule" value="no" /> No, this schedule doesn't work for me</label>
+              </div>
+            </div>
+
+            <!-- Commute to Mississauga -->
+            <div class="form-group">
+              <label>Can you reliably commute to Mississauga for in-person shifts?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="commute" value="yes" required /> Yes</label>
+                <label><input type="radio" name="commute" value="no" /> No</label>
+              </div>
+            </div>
+
+            <!-- Outdoor Work Comfort -->
+            <div class="form-group">
+              <label>Are you comfortable with outdoor, field-based work - including being on your feet for extended periods?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="outdoor" value="yes" required /> Yes, I'm comfortable with this</label>
+                <label><input type="radio" name="outdoor" value="unsure" /> I have some questions about it</label>
+                <label><input type="radio" name="outdoor" value="no" /> No, I prefer indoor work</label>
+              </div>
+            </div>
+
+            <!-- Door-to-Door Comfort -->
+            <div class="form-group">
+              <label>Are you comfortable with door-to-door community engagement?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="door_to_door" value="yes" required /> Yes, I'm comfortable with this</label>
+                <label><input type="radio" name="door_to_door" value="open" /> I'm open to it with training and support</label>
+                <label><input type="radio" name="door_to_door" value="no" /> No, this isn't for me</label>
+              </div>
+            </div>
+
+            <!-- Anything else -->
+            <div class="form-group">
+              <label for="message">Anything Else You'd Like Us to Know? <span class="field-hint">Optional</span></label>
+              <textarea id="message" name="message" placeholder="Tell us a bit about yourself, your background, or why this opportunity interests you."></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Submit My Application →</button>
+            <p class="form-note">
+              Your application will be sent to <a href="mailto:civicriseoutreach@gmail.com">civicriseoutreach@gmail.com</a>.<br/>
+              We respect your privacy. Your information is used solely for recruitment purposes.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label">Contact</p>
+      <h2>Get In Touch</h2>
+      <p class="section-sub">Whether you're a nonprofit exploring a partnership or a candidate with questions before applying - we're happy to hear from you.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <h4>Location</h4>
+          <p>Mississauga, Ontario<br/>Serving the Greater Toronto Area</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <h4>Email Us</h4>
+          <a href="mailto:civicriseoutreach@gmail.com">civicriseoutreach@gmail.com</a><br/>
+          <p style="margin-top:6px; font-size:.82rem; color: var(--gray-400);">We aim to respond within a few business days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Civic<span>Rise</span> Outreach</div>
+      <p class="footer-tagline">Professional Community Engagement · Mississauga, Ontario</p>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#what-we-do">What We Do</a></li>
+        <li><a href="#career">Careers</a></li>
+        <li><a href="#apply">Apply</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <hr class="footer-divider" />
+      <p class="footer-copy">© 2026 CivicRise Outreach. All rights reserved. &nbsp;·&nbsp; Connecting people with causes that matter.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
